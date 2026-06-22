@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Game</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="https://kit.fontawesome.com/bc1f1285d8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <h1 class="heading">Tic-Tac-Toe Game</h1>
+  <div class="grid">
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  </div>
+<div class="result"></div>
+<button class="reset">
+   Reset
+   <i class="fa-solid fa-arrow-rotate-left"></i>
+</button>
+<script>
+    let cellElement = document.querySelectorAll('.cell');
+    let currentPlayer = "X";
+    let gameOver=false;
+    let resultElement=document.querySelector('.result');
+    resultElement.textContent=`Player X's Turn`;
+
+    for (let i = 0; i < cellElement.length; i++) {
+      cellElement[i].addEventListener("click", () => {
+   
+        if(gameOver){
+             return;
+          }
+
+        if (cellElement[i].textContent === ``) {
+          cellElement[i].textContent = currentPlayer;
+
+          if (currentPlayer === "X") {
+            cellElement[i].classList.add("x");
+          } else {
+            cellElement[i].classList.add("o");
+          }
+
+          checkWinner();
+          checkDraw();
+          if(gameOver){
+             return;
+          }
+          if (currentPlayer === "X") {
+            currentPlayer = "O";
+          }
+          else {
+            currentPlayer = "X";
+          }
+  
+          if(currentPlayer==='X' ){
+            resultElement.textContent=`Player X's Turn`;
+          }
+          else if(currentPlayer==='O'){
+            resultElement.textContent=`Player O's Turn`;
+          }
+        }
+      });
+    }
+
+    const winningPatterns = [
+      [0,1,2],
+      [3,4,5],
+      [6,7,8],
+      [0,3,6],
+      [1,4,7],
+      [2,5,8],
+      [0,4,8],
+      [2,4,6],
+    ];
+
+  const checkWinner = () => {
+  for (let i = 0; i < winningPatterns.length; i++) {
+
+    let pattern = winningPatterns[i];
+
+    let firstValue = cellElement[pattern[0]].textContent;
+    let secondValue = cellElement[pattern[1]].textContent;
+    let thirdValue = cellElement[pattern[2]].textContent;
+
+    if (
+      firstValue !== '' &&
+      firstValue === secondValue &&
+      secondValue === thirdValue
+    ) {
+
+      cellElement[pattern[0]].classList.add("winner");
+      cellElement[pattern[1]].classList.add("winner");
+      cellElement[pattern[2]].classList.add("winner");
+
+      gameOver = true;
+      resultElement.textContent = `Player ${firstValue} wins`;
+
+      return;
+    }
+  }
+};
+
+  const checkDraw =()=>{
+    let filledCount=0;
+    for(let i=0;i<cellElement.length;i++){
+      if(cellElement[i].textContent !== ''){
+         filledCount++;
+      }
+    }
+    if(filledCount===9 && gameOver===false){
+      gameOver=true;
+      resultElement.textContent=`DRAW!`;
+    }
+  }
+
+    const resetFun = () => {
+      for (let i = 0; i < cellElement.length; i++) {
+        cellElement[i].textContent = ``;
+        cellElement[i].classList.remove("x", "o", "winner");
+      }
+      resultElement.textContent=`Player X's Turn`;
+      currentPlayer="X";
+      gameOver=false;
+    }
+    let resetElement = document.querySelector('.reset');
+    resetElement.addEventListener("click", resetFun);
+  </script>
+</body>
+</html>

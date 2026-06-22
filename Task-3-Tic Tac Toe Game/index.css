@@ -1,0 +1,102 @@
+body{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #0a192f;
+  color: #f4f6f9;
+  color: rgba(255, 255, 255, 0.895);
+}
+.heading{
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #f4f6f9;
+  text-shadow:
+    0 0 5px rgba(0,242,254,0.35),
+    0 0 10px rgba(0,242,254,0.15);
+  margin: 25px 0;
+
+  animation: headingAppear 0.8s ease-out;
+}
+
+@keyframes headingAppear{
+  from{
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.grid{
+  display: grid;
+  grid-template-columns : repeat(3, 100px);
+  grid-template-rows : repeat(3, 100px);
+   gap: 8px;
+  background-color: transparent;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(59,130,246,0.2);
+}
+.cell{
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #172a45;
+  border: 3px solid #00f2fe;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,242,254,0.25);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease;
+}
+.cell:hover{
+  background-color: #30486a;
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(0,242,254,0.45);
+}
+.reset{
+  width: 150px;
+  height:45px ;
+  font-size: 20px;
+  font-weight: bold;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  color: #0a192f;
+}
+.reset:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,242,254,0.7);
+}
+.result{
+   width:200px;
+   height: 40px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 23px;
+   font-weight: 600;
+}
+.x{
+   color: #7df9ff; 
+}
+
+.o{
+  color: #ff9f43;
+}
+.winner{
+  background-color: #00f2fe;
+  color: #0a192f;
+  box-shadow: 0 0 20px rgba(0,242,254,0.8);
+}
